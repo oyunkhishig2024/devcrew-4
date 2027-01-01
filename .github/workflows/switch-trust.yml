@@ -1,13 +1,19 @@
-name: Example workflow for Python using Switch Trust Inventory Scan
-on: push
+name: Switch Trust Inventory Scan
+on: 
+  push:
+    branches: [main]
+  pull_request: 
+    branches: [main]
+  workflow_dispatch: 
+
 jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v5
-      - name: Run Switch Trust Inventory detection
-        uses: sandbox-quantum/switch-trust-codescan-action@7e261a61f4d052c722f0a384c946f571f142dfd1 #v7
+      - name: Switch Trust Inventory Scan
+        uses: sandbox-quantum/switch-trust-codescan-action@v7
         with:
           switch_trust_instance: https://app.switchagents.ai
           switch_trust_token: ${{ secrets.SWITCH_TRUST_TOKEN }}
